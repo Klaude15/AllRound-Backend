@@ -41,10 +41,4 @@ public class FavoriteResource {
     return Response.ok().build();
   }
 
-  // TODO
-  // public Response getUserFavorites()
-  // {
-  //     return Response.ok().build();
-  // }
-
 }
