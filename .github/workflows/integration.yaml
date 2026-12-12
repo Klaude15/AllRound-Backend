@@ -135,6 +135,16 @@ jobs:
           java-version: "25"
           cache: maven
 
+      - name: Diagnose Maven download
+        run: |
+          echo "Testing with curl:"
+          curl -fIL --retry 3 --retry-delay 2 \
+            https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.16/apache-maven-3.9.16-bin.zip
+
+          echo "Testing with wget:"
+          wget -S --spider \
+            https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.16/apache-maven-3.9.16-bin.zip
+
       - name: Build project
         run: ./mvnw clean compile -B
 
