@@ -107,6 +107,14 @@
           }
         }
       },
+      "GetUserResponse" : {
+        "type" : "object",
+        "properties" : {
+          "userInfo" : {
+            "$ref" : "#/components/schemas/UserDTO"
+          }
+        }
+      },
       "Instant" : {
         "type" : "string",
         "format" : "date-time",
@@ -263,6 +271,21 @@
           },
           "isUserFavorite" : {
             "type" : "boolean"
+          }
+        }
+      },
+      "UserDTO" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "username" : {
+            "type" : "string"
+          },
+          "email" : {
+            "type" : "string"
           }
         }
       }
@@ -782,6 +805,33 @@
         },
         "summary" : "Get Node Tree By Sphere Id",
         "tags" : [ "Sphere Resource" ],
+        "security" : [ {
+          "SecurityScheme" : [ ]
+        } ]
+      }
+    },
+    "/user/me" : {
+      "get" : {
+        "responses" : {
+          "200" : {
+            "description" : "User data retrieved successfully",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/GetUserResponse"
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "Not Authorized"
+          },
+          "403" : {
+            "description" : "Not Allowed"
+          }
+        },
+        "summary" : "Get User",
+        "tags" : [ "User Resource" ],
         "security" : [ {
           "SecurityScheme" : [ ]
         } ]
