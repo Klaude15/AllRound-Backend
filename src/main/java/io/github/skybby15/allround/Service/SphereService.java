@@ -9,9 +9,9 @@ import io.github.skybby15.allround.DTO.Sphere.List.SphereInfoDTO;
 import io.github.skybby15.allround.Exception.ApiException;
 import io.github.skybby15.allround.Exception.Common.ItemNotFoundException;
 import io.github.skybby15.allround.Exception.CreateSphere.CreateSphereInvalidSphereException;
+import io.github.skybby15.allround.Model.Ids.FavoriteSphereId;
 import io.github.skybby15.allround.Model.Sphere;
 import io.github.skybby15.allround.Model.User;
-import io.github.skybby15.allround.Model.Ids.FavoriteSphereId;
 import io.github.skybby15.allround.Repository.FavoriteSphereRepository;
 import io.github.skybby15.allround.Repository.SphereRepository;
 import io.github.skybby15.allround.Repository.UserRepository;
@@ -51,13 +51,16 @@ public class SphereService {
 
     authUtils.findAuthenticatedUser(userId);
 
-    Sphere sphere = sphereRepository.findByIdOptional(sphereId).orElseThrow(() -> new ItemNotFoundException("Sphere"));
+    Sphere sphere =
+        sphereRepository
+            .findByIdOptional(sphereId)
+            .orElseThrow(() -> new ItemNotFoundException("Sphere"));
 
     boolean isFavorite =
         favoriteSphereRepository
             .findByIdOptional(new FavoriteSphereId(sphereId, userId))
             .isPresent();
-    
+
     SphereInfoDTO sphereInfoDTO =
         SphereInfoDTO.builder()
             .id(sphere.getId())
@@ -69,7 +72,8 @@ public class SphereService {
     return new GetSphereDataResponse(sphereInfoDTO);
   }
 
-  public ListSphereResponse getSpheresFiltered(SphereFilter filter, Long userId) throws ApiException {
+  public ListSphereResponse getSpheresFiltered(SphereFilter filter, Long userId)
+      throws ApiException {
     authUtils.findAuthenticatedUser(userId);
 
     List<Sphere> spheres = sphereRepository.findByFilter(filter, userId);
