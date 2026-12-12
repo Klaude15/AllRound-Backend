@@ -40,5 +40,4 @@ public class FavoriteResource {
 
     return Response.ok().build();
   }
-
 }

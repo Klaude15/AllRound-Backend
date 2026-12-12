@@ -4,7 +4,6 @@ import io.github.skybby15.allround.DTO.Filters.SphereFilter;
 import io.github.skybby15.allround.Model.Sphere;
 import io.quarkus.hibernate.orm.panache.PanacheRepository;
 import jakarta.enterprise.context.ApplicationScoped;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -18,17 +17,19 @@ public class SphereRepository implements PanacheRepository<Sphere> {
     Map<String, Object> params = new HashMap<>();
 
     if (filter.ownerId() != null) {
-        conditions.add("s.owner.id = :ownerId");
-        params.put("ownerId", filter.ownerId());
+      conditions.add("s.owner.id = :ownerId");
+      params.put("ownerId", filter.ownerId());
     }
 
     if (Boolean.TRUE.equals(filter.favorites())) {
-        conditions.add("EXISTS (SELECT 1 FROM FavoriteSphere f WHERE f.sphere = s AND f.user.id = :favUserId)");
-        params.put("favUserId", userId);
+      conditions.add(
+          "EXISTS (SELECT 1 FROM FavoriteSphere f WHERE f.sphere = s AND f.user.id = :favUserId)");
+      params.put("favUserId", userId);
     }
 
-    String query = "SELECT s FROM Sphere s" +
-        (conditions.isEmpty() ? "" : " WHERE " + String.join(" AND ", conditions));
+    String query =
+        "SELECT s FROM Sphere s"
+            + (conditions.isEmpty() ? "" : " WHERE " + String.join(" AND ", conditions));
 
     return find(query, params).list();
   }
