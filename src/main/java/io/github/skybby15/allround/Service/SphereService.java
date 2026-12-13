@@ -1,6 +1,7 @@
 package io.github.skybby15.allround.Service;
 
 import io.github.skybby15.allround.DTO.Filters.SphereFilter;
+import io.github.skybby15.allround.DTO.LocationDTO;
 import io.github.skybby15.allround.DTO.Sphere.Create.CreateSphereRequest;
 import io.github.skybby15.allround.DTO.Sphere.Create.CreateSphereResponse;
 import io.github.skybby15.allround.DTO.Sphere.Get.GetSphereDataResponse;
@@ -16,12 +17,14 @@ import io.github.skybby15.allround.Repository.FavoriteSphereRepository;
 import io.github.skybby15.allround.Repository.SphereRepository;
 import io.github.skybby15.allround.Repository.UserRepository;
 import io.github.skybby15.allround.Util.AuthenticationUtils;
+import io.github.skybby15.allround.Util.LocationUtils;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.PersistenceException;
 import jakarta.transaction.Transactional;
 import java.util.List;
 import java.util.Set;
+import org.locationtech.jts.geom.Point;
 
 @ApplicationScoped
 public class SphereService {
@@ -36,7 +39,13 @@ public class SphereService {
       throws ApiException {
     User user = authUtils.findAuthenticatedUser(userId);
 
-    Sphere newSphere = Sphere.builder().owner(user).name(request.name()).build();
+    LocationDTO locationDTO = request.location();
+    Point location = null;
+    if (locationDTO != null) {
+      location = LocationUtils.createPoint(locationDTO.latitude(), locationDTO.longitude());
+    }
+
+    Sphere newSphere = Sphere.builder().owner(user).name(request.name()).location(location).build();
 
     try {
       sphereRepository.persist(newSphere);

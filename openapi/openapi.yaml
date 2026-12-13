@@ -53,6 +53,8 @@ components:
         name:
           type: string
           pattern: \S
+        location:
+          $ref: "#/components/schemas/LocationDTO"
     CreateSphereResponse:
       type: object
       properties:
@@ -90,6 +92,19 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/SphereInfoDTO"
+    LocationDTO:
+      type: object
+      properties:
+        latitude:
+          type: number
+          format: double
+          maximum: 90.0
+          minimum: -90.0
+        longitude:
+          type: number
+          format: double
+          maximum: 180.0
+          minimum: -180.0
     LoginRequest:
       type: object
       required:

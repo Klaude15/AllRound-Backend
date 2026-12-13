@@ -15,6 +15,9 @@ import jakarta.validation.constraints.NotBlank;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
+import org.locationtech.jts.geom.Point;
 
 @Entity
 @Getter
@@ -39,4 +42,8 @@ public class Sphere extends PanacheEntityBase {
   @NotBlank
   @Column(nullable = false)
   private String name;
+
+  @Column(name = "location", columnDefinition = "geography(point,4326)")
+  @JdbcTypeCode(SqlTypes.GEOGRAPHY)
+  private Point location;
 }
